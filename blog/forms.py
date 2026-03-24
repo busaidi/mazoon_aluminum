@@ -9,9 +9,9 @@ class PostForm(forms.ModelForm):
 
 
 class CommentForm(forms.ModelForm):
-    post_id = forms.IntegerField(widget=forms.HiddenInput)
+    post_id = forms.IntegerField(widget=forms.HiddenInput, required=False)
     parent_id = forms.IntegerField(widget=forms.HiddenInput, required=False)
 
     class Meta:
         model = Comment
-        fields = ['content', 'post_id', 'parent_id']
+        fields = ['content']

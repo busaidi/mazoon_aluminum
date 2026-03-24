@@ -15,6 +15,8 @@
         <ul class="list-unstyled">
             {% for post in latest_posts %}
                 <li class="mb-2"><i class="fas fa-angle-right"></i> <a href="{% url 'post_detail' category_slug=post.category.slug slug=post.slug %}" class="text-decoration-none text-dark">{{ post.title }}</a></li>
+            {% empty %}
+                <li class="text-muted">{% trans "No posts yet." %}</li>
             {% endfor %}
         </ul>
     </div>
@@ -27,6 +29,8 @@
         <ul class="list-unstyled">
             {% for comment in latest_comments %}
                 <li class="mb-2"><i class="fas fa-comment"></i> <strong>{{ comment.author }}:</strong> <span>{{ comment.content|truncatewords:10 }}</span></li>
+            {% empty %}
+                <li class="text-muted">{% trans "No comments yet." %}</li>
             {% endfor %}
         </ul>
     </div>

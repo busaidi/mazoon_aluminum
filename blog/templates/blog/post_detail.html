@@ -26,12 +26,15 @@
             <ul class="list-inline">
                 {% for tag in post.tags.all %}
                     <li class="list-inline-item badge bg-secondary">{{ tag.name }}</li>
+                {% empty %}
+                    <li class="list-inline-item text-muted">{% trans "No tags" %}</li>
                 {% endfor %}
             </ul>
         </div>
 
         <section class="mt-5">
             <h2 class="mb-4">{% trans "Comments" %}</h2>
+            {% if user.is_authenticated %}
             <form method="post" action="{% url 'add_comment' post.id %}" class="mt-2">
                 {% csrf_token %}
                 <div class="form-group mb-2">
@@ -42,6 +45,11 @@
                     <button type="submit" class="btn btn-sm btn-dark">{% trans "Post reply" %}</button>
                 </div>
             </form>
+            {% else %}
+            <p class="text-muted">
+                <a href="{% url 'login' %}">{% trans "Log in" %}</a> {% trans "to leave a comment." %}
+            </p>
+            {% endif %}
 
             {% include "blog/comments_display.html" with comments=comments post_id=post.id %}
         </section>

@@ -9,9 +9,16 @@ db.sqlite3
 .idea/
 .vscode/
 *.log
+.env
+
+# Dependencies
+node_modules/
 
 # Ignore the root static directory
 /static/
+
+# Media uploads
+/media/
 
 # Do not ignore static directories within apps
 !/website/static/
